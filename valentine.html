@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #e74c3c;
+            margin-bottom: 30px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .heart {
+            font-size: 4em;
+            margin: 20px 0;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        #noBtn:hover {
+            transform: scale(1.1);
+        }
+
+        .error-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: #e74c3c;
+            color: white;
+            padding: 30px 50px;
+            border-radius: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 10px 40px rgba(231, 76, 60, 0.5);
+            z-index: 1000;
+            animation: errorShake 0.5s ease-in-out;
+        }
+
+        .error-popup.show {
+            animation: errorPop 0.5s ease-out forwards;
+        }
+
+        @keyframes errorPop {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); }
+            50% { transform: translate(-50%, -50%) scale(1.2) rotate(5deg); }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+        }
+
+        @keyframes errorShake {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+            25% { transform: translate(-50%, -50%) rotate(-5deg); }
+            75% { transform: translate(-50%, -50%) rotate(5deg); }
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 999;
+        }
+
+        .celebration.show {
+            display: block;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes successPop {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .success-message h2 {
+            color: #27ae60;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .gift-box {
+            font-size: 5em;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1);
+        }
+
+        .gift-box.opened {
+            animation: giftOpen 0.8s ease-out;
+        }
+
+        @keyframes giftOpen {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.2) rotate(-10deg); }
+            50% { transform: scale(1.1) rotate(10deg); }
+            75% { transform: scale(1.15) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .waffle {
+            display: none;
+            font-size: 5em;
+            animation: waffleAppear 1s ease-out;
+            margin-top: 20px;
+        }
+
+        .waffle.show {
+            display: block;
+        }
+
+        .waffle-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 1002;
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .waffle-message.show {
+            display: block;
+            animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .waffle-message h2 {
+            color: #e74c3c;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        .waffle-message p {
+            font-size: 1.4em;
+            color: #555;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        @keyframes waffleAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px) scale(0);
+            }
+            50% {
+                transform: translateY(0) scale(1.2);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 2em;
+            animation: sparkle 1s ease-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <div class="heart">❤️</div>
+        <h1>Sri, Will You Be My Valentine?</h1>
+        <p style="font-size: 1.2em; color: #555; margin: 20px 0;">This Valentine's Day 2026</p>
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes! 💕</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="error-popup" id="errorPopup">
+        ❌ You are choosing the wrong option!
+    </div>
+
+    <div class="celebration" id="celebration"></div>
+
+    <div class="success-message" id="successMessage">
+        <h2>🎉 Congratulations! 🎉</h2>
+        <p style="font-size: 1.3em; color: #666; margin: 20px 0;">This is the right option for you to choose!</p>
+        <p style="font-size: 1.1em; color: #888; margin-bottom: 20px;">Click the gift to reveal your surprise!</p>
+        <div class="gift-box" id="giftBox">🎁</div>
+        <div class="waffle" id="waffle">🧇</div>
+    </div>
+
+    <div class="waffle-message" id="waffleMessage">
+        <div class="heart" style="font-size: 3em;">🧇</div>
+        <h2>You Won a Waffle Date Tomorrow!</h2>
+        <p>With the most handsome guy on the planet! 😎</p>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const errorPopup = document.getElementById('errorPopup');
+        const celebration = document.getElementById('celebration');
+        const successMessage = document.getElementById('successMessage');
+        const giftBox = document.getElementById('giftBox');
+        const waffle = document.getElementById('waffle');
+        const mainContainer = document.getElementById('mainContainer');
+
+        // No button - show error
+        noBtn.addEventListener('click', function() {
+            errorPopup.classList.add('show');
+            errorPopup.style.transform = 'translate(-50%, -50%) scale(1)';
+            
+            setTimeout(() => {
+                errorPopup.style.transform = 'translate(-50%, -50%) scale(0)';
+                setTimeout(() => {
+                    errorPopup.classList.remove('show');
+                }, 300);
+            }, 2000);
+        });
+
+        // Yes button - celebration
+        yesBtn.addEventListener('click', function() {
+            mainContainer.classList.add('hidden');
+            
+            // Create confetti
+            celebration.classList.add('show');
+            createConfetti();
+            
+            // Show success message after a short delay
+            setTimeout(() => {
+                successMessage.classList.add('show');
+            }, 500);
+        });
+
+        // Gift box click - reveal waffle
+        giftBox.addEventListener('click', function() {
+            if (!giftBox.classList.contains('opened')) {
+                giftBox.classList.add('opened');
+                
+                setTimeout(() => {
+                    // Hide success message
+                    successMessage.style.display = 'none';
+                    
+                    // Create more confetti
+                    createConfetti();
+                    
+                    // Show waffle date message
+                    const waffleMessage = document.getElementById('waffleMessage');
+                    waffleMessage.classList.add('show');
+                }, 400);
+            }
+        });
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#6c5ce7', '#fd79a8'];
+            
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    celebration.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 20);
+            }
+        }
+
+        function createSparkles() {
+            const sparkleEmojis = ['✨', '💫', '⭐', '🌟'];
+            
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.classList.add('sparkle');
+                    sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+                    sparkle.style.left = (Math.random() * 200 - 100) + 'px';
+                    sparkle.style.top = (Math.random() * 200 - 100) + 'px';
+                    sparkle.style.animationDelay = (Math.random() * 0.5) + 's';
+                    waffle.appendChild(sparkle);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
